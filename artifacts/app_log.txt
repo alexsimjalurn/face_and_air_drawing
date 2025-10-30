@@ -1,0 +1,73 @@
+[2025-09-12 16:09:37] === App start (GPU Batch + Multi-face) ===
+[2025-09-12 16:09:37] DB ERROR: FileNotFoundError('no found embeddings: C:\\My_Intern\\FaceAttendanceLocal\\TEST\\artifacts\\face_embeddings_db.pkl')
+[2025-09-12 16:13:51] === App start (GPU Batch + Multi-face) ===
+[2025-09-12 16:13:51] DB ERROR: FileNotFoundError('no found embeddings: C:\\My_Intern\\FaceAttendanceLocal\\artifacts\\face_embeddings_db.pkl')
+[2025-09-12 16:16:46] === App start (GPU Batch + Multi-face) ===
+[2025-09-12 16:16:46] CAMERA ERROR: cannot open
+[2025-09-12 16:17:25] === App start (GPU Batch + Multi-face) ===
+[2025-09-12 16:18:07] === App closed ===
+[2025-09-13 10:01:18] === App start (GPU Batch + Multi-face) ===
+[2025-09-13 10:01:41] === App closed ===
+[2025-09-13 14:11:39] === App start (GPU Batch + Multi-face) ===
+[2025-09-13 14:12:31] === App closed ===
+[2025-10-28 15:45:48] === App start (GPU Batch + Multi-face) ===
+[2025-10-28 15:45:48] RUNTIME ERROR:
+Traceback (most recent call last):
+  File "C:\My_Intern\FaceAttendanceLocal\local_attendance.py", line 273, in <module>
+    main(meeting_id="ROOM-A_LOCAL", roster=None, cam_index=0)
+  File "C:\My_Intern\FaceAttendanceLocal\local_attendance.py", line 152, in main
+    embedder = InceptionResnetV1(pretrained="vggface2").eval().to(DEVICE)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\My_Intern\FaceAttendanceLocal\.venv\Lib\site-packages\facenet_pytorch\models\inception_resnet_v1.py", line 240, in __init__
+    Block17(scale=0.10),
+    ^^^^^^^^^^^^^^^^^^^
+  File "C:\My_Intern\FaceAttendanceLocal\.venv\Lib\site-packages\facenet_pytorch\models\inception_resnet_v1.py", line 80, in __init__
+    BasicConv2d(896, 128, kernel_size=1, stride=1),
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\My_Intern\FaceAttendanceLocal\.venv\Lib\site-packages\facenet_pytorch\models\inception_resnet_v1.py", line 16, in __init__
+    self.conv = nn.Conv2d(
+                ^^^^^^^^^^
+  File "C:\My_Intern\FaceAttendanceLocal\.venv\Lib\site-packages\torch\nn\modules\conv.py", line 521, in __init__
+    super().__init__(
+  File "C:\My_Intern\FaceAttendanceLocal\.venv\Lib\site-packages\torch\nn\modules\conv.py", line 166, in __init__
+    torch.empty(
+RuntimeError: [enforce fail at alloc_cpu.cpp:114] data. DefaultCPUAllocator: not enough memory: you tried to allocate 458752 bytes.
+
+[2025-10-28 15:56:42] === App start (GPU Batch + Multi-face) ===
+[2025-10-28 15:56:55] === App closed ===
+[2025-10-28 17:42:16] === App start (GPU Batch + Multi-face) ===
+[2025-10-28 17:44:32] === App closed ===
+[2025-10-29 16:41:29] === App start (GPU Batch + Multi-face) ===
+[2025-10-29 16:41:33] RUNTIME ERROR:
+Traceback (most recent call last):
+  File "C:\My_Intern\FaceAttendanceLocal\local_attendance.py", line 273, in <module>
+    main(meeting_id="ROOM-A_LOCAL", roster=None, cam_index=0)
+  File "C:\My_Intern\FaceAttendanceLocal\local_attendance.py", line 197, in main
+    ok, frame = cap.read()
+                ^^^^^^^^^^
+cv2.error: OpenCV(4.12.0) D:\a\opencv-python\opencv-python\opencv\modules\core\src\alloc.cpp:73: error: (-4:Insufficient memory) Failed to allocate 921600 bytes in function 'cv::OutOfMemoryError'
+
+
+[2025-10-29 16:41:52] === App start (GPU Batch + Multi-face) ===
+[2025-10-29 16:49:08] RUNTIME ERROR:
+Traceback (most recent call last):
+  File "C:\My_Intern\FaceAttendanceLocal\local_attendance.py", line 273, in <module>
+    main(meeting_id="ROOM-A_LOCAL", roster=None, cam_index=0)
+  File "C:\My_Intern\FaceAttendanceLocal\local_attendance.py", line 206, in main
+    boxes, probs = mtcnn.detect(pil)  # boxes:(N,4), probs:(N,)
+                   ^^^^^^^^^^^^^^^^^
+  File "C:\My_Intern\FaceAttendanceLocal\.venv\Lib\site-packages\facenet_pytorch\models\mtcnn.py", line 313, in detect
+    batch_boxes, batch_points = detect_face(
+                                ^^^^^^^^^^^^
+  File "C:\My_Intern\FaceAttendanceLocal\.venv\Lib\site-packages\facenet_pytorch\models\utils\detect_face.py", line 40, in detect_face
+    imgs = np.stack([np.uint8(img) for img in imgs])
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\My_Intern\FaceAttendanceLocal\.venv\Lib\site-packages\numpy\_core\shape_base.py", line 467, in stack
+    return _nx.concatenate(expanded_arrays, axis=axis, out=out,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+numpy._core._exceptions._ArrayMemoryError: Unable to allocate 900. KiB for an array with shape (1, 480, 640, 3) and data type uint8
+
+[2025-10-29 17:17:22] === App start (GPU Batch + Multi-face) ===
+[2025-10-29 17:17:38] === App closed ===
+[2025-10-29 17:18:57] === App start (GPU Batch + Multi-face) ===
+[2025-10-29 17:20:24] === App closed ===
