@@ -32,8 +32,19 @@ git commit -m "Initial commit: Face Recognition and Air Writing System"
 
 ### 6. ເຊື່ອມຕໍ່ກັບ GitHub Repository
 
+**ຖ້າຍັງບໍ່ມີ remote:**
 ```bash
 git remote add origin https://github.com/alexsimjalurn/face_and_air_drawing.git
+```
+
+**ຖ້າມີ remote ແລ້ວ ແຕ່ຕ້ອງການປ່ຽນ URL:**
+```bash
+git remote set-url origin https://github.com/alexsimjalurn/face_and_air_drawing.git
+```
+
+**ກວດສອບ remote URL:**
+```bash
+git remote -v
 ```
 
 ### 7. Push ໄປ GitHub
