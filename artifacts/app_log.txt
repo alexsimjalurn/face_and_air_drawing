@@ -71,3 +71,5 @@ numpy._core._exceptions._ArrayMemoryError: Unable to allocate 900. KiB for an ar
 [2025-10-29 17:17:38] === App closed ===
 [2025-10-29 17:18:57] === App start (GPU Batch + Multi-face) ===
 [2025-10-29 17:20:24] === App closed ===
+[2025-11-05 13:03:17] === App start (GPU Batch + Multi-face) ===
+[2025-11-05 13:03:41] === App closed ===

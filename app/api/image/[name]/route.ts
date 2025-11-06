@@ -11,13 +11,18 @@ export async function GET(
     const { name } = await params;
     const imageName = decodeURIComponent(name);
     
+    console.log('Image request:', imageName);
+    
     // Security: Prevent path traversal
     if (imageName.includes('..') || imageName.includes('/') || imageName.includes('\\')) {
       return NextResponse.json({ error: 'Invalid image name' }, { status: 400 });
     }
     
     // Path to images folder in project root
+    // In Next.js, process.cwd() should point to the project root
     const imagesDir = join(process.cwd(), 'images');
+    console.log('Images directory:', imagesDir);
+    console.log('Directory exists:', existsSync(imagesDir));
     
     // Try different filename variations
     const nameWithoutExt = imageName.replace(/\.(png|jpg|jpeg|gif|webp)$/i, '');
@@ -28,9 +33,11 @@ export async function GET(
     
     // First, try exact filename
     const exactPath = join(imagesDir, imageName);
+    console.log('Checking exact path:', exactPath);
     if (existsSync(exactPath)) {
       imagePath = exactPath;
       finalImageName = imageName;
+      console.log('Found exact match:', imagePath);
     } else {
       // Try variations: name2.png, name.png, Name2.png, etc.
       const variations = [
@@ -75,8 +82,12 @@ export async function GET(
     }
     
     if (!imagePath || !existsSync(imagePath)) {
+      console.error('Image not found. Searched in:', imagesDir);
+      console.error('Requested image:', imageName);
       return NextResponse.json({ error: 'Image not found' }, { status: 404 });
     }
+    
+    console.log('Serving image from:', imagePath);
     
     // Read image file
     const imageBuffer = await readFile(imagePath);

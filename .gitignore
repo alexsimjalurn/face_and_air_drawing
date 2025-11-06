@@ -53,3 +53,6 @@ env/
 # Artifacts (keep structure, ignore large files if needed)
 # artifacts/face_embeddings_db.pkl  # Uncomment if you want to ignore the model
 
+# Large model files (optional - uncomment if file is too large)
+# public/hand_landmarker.task
+

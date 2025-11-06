@@ -1,4 +1,0 @@
-[2025-09-12 16:09:37] === App start (GPU Batch + Multi-face) ===
-[2025-09-12 16:09:37] DB ERROR: FileNotFoundError('no found embeddings: C:\\My_Intern\\FaceAttendanceLocal\\TEST\\artifacts\\face_embeddings_db.pkl')
-[2025-09-12 16:13:10] === App start (GPU Batch + Multi-face) ===
-[2025-09-12 16:13:10] DB ERROR: FileNotFoundError('no found embeddings: C:\\My_Intern\\FaceAttendanceLocal\\TEST\\artifacts\\face_embeddings_db.pkl')

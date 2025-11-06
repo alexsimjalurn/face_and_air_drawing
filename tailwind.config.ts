@@ -17,6 +17,11 @@ const config: Config = {
           700: '#0369a1',
         },
       },
+      fontFamily: {
+        sans: ['"Noto Sans Lao"', '"Phetsarath"', 'sans-serif'],
+        lao: ['"Noto Sans Lao"', '"Phetsarath"', 'sans-serif'],
+        phetsarath: ['"Phetsarath"', '"Noto Sans Lao"', 'sans-serif'],
+      },
     },
   },
   plugins: [],

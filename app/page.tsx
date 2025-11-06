@@ -1,8 +1,9 @@
 "use client";
 
 import { useState, useRef, useCallback, useEffect } from "react";
-import { Camera, Upload, User, CheckCircle, AlertCircle, Loader2, Power, PowerOff, Square } from "lucide-react";
+import { Camera, Upload, User, CheckCircle, AlertCircle, Loader2, Power, PowerOff, Square, PenTool } from "lucide-react";
 import axios from "axios";
+import AirWriting from "./components/AirWriting";
 
 interface FaceResult {
   name: string;
@@ -19,7 +20,7 @@ const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000";
 const DETECTION_INTERVAL = 500; // milliseconds (2 FPS)
 
 export default function FaceAttendancePage() {
-  const [mode, setMode] = useState<"camera" | "upload">("camera");
+  const [mode, setMode] = useState<"camera" | "upload" | "air-writing">("camera");
   const [isProcessing, setIsProcessing] = useState(false);
   const [results, setResults] = useState<FaceResult[]>([]);
   const [error, setError] = useState<string | null>(null);
@@ -588,37 +589,41 @@ export default function FaceAttendancePage() {
         {/* Logo */}
         <div className="absolute top-4 left-4 z-30">
           <img 
-            src="/api/image/logo.png" 
+            src="/images/logo.png" 
             alt="Logo" 
-            className="h-16 md:h-20 w-auto object-contain"
+            className="h-24 md:h-32 w-auto object-contain"
+            onLoad={(e) => {
+              console.log('Logo loaded successfully');
+            }}
             onError={(e) => {
-              // Hide logo if not found
-              (e.target as HTMLImageElement).style.display = 'none';
+              console.error('Logo failed to load:', (e.target as HTMLImageElement).src);
+              // Try fallback to logo2.png
+              (e.target as HTMLImageElement).src = '/images/logo2.png';
             }}
           />
         </div>
         
+        {/* API Status - Top Right */}
+        <div className="absolute top-4 right-4 z-30 inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gray-100 border border-gray-200">
+          {isConnected ? (
+            <>
+              <CheckCircle className="w-4 h-4 text-green-600" />
+              <span className="text-sm text-gray-700">ເຊື່ອມຕໍ່ xela.API ສໍາເລັດ</span>
+            </>
+          ) : (
+            <>
+              <AlertCircle className="w-4 h-4 text-red-600" />
+              <span className="text-sm text-gray-700">ບໍ່ສາມາດເຊື່ອມຕໍ່ API</span>
+            </>
+          )}
+        </div>
+
         {/* Header */}
         <div className="text-center mb-8">
           <h1 className="text-4xl md:text-5xl font-bold text-gray-900 mb-2">
-            ລະບົບກວບຈັບໃບໜ້າ ນັກສຶກສາຝຶກງານ
+            ມະຫາວິທະຍາໄລແຫ່ງຊາດ - ງານວິທະຍາສາດ
           </h1>
-          <p className="text-gray-600 text-lg">ລະບົບການຈົດຈຳໃບໜ້າເພື່ອລົງເວລາ</p>
-          
-          {/* API Status */}
-          <div className="mt-4 inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gray-100 border border-gray-200">
-            {isConnected ? (
-              <>
-                <CheckCircle className="w-4 h-4 text-green-600" />
-                <span className="text-sm text-gray-700">ເຊື່ອມຕໍ່ API ສໍາເລັດ</span>
-              </>
-            ) : (
-              <>
-                <AlertCircle className="w-4 h-4 text-red-600" />
-                <span className="text-sm text-gray-700">ບໍ່ສາມາດເຊື່ອມຕໍ່ API</span>
-              </>
-            )}
-          </div>
+          <p className="text-gray-600 text-lg">ພາກວິຊາ ວິທະຍາສາດຄອມພິວເຕີ ລະບົບກວດຈັບໃບໜ້າ ແລະ ລະບົບຂຽນໃນອາກາດ</p>
         </div>
 
         {/* Mode Toggle */}
@@ -633,9 +638,10 @@ export default function FaceAttendancePage() {
               }`}
             >
               <Camera className="w-5 h-5 inline mr-2" />
-              ກ້ອງຖ່າຍ
+              ກວດຈັບໃບໜ້າ
             </button>
-            <button
+            {/* Temporarily hidden - Upload button */}
+            {/* <button
               onClick={() => setMode("upload")}
               className={`px-6 py-2 rounded-full transition-all ${
                 mode === "upload"
@@ -645,12 +651,28 @@ export default function FaceAttendancePage() {
             >
               <Upload className="w-5 h-5 inline mr-2" />
               ອັບໂຫລດຮູບ
+            </button> */}
+            <button
+              onClick={() => setMode("air-writing")}
+              className={`px-6 py-2 rounded-full transition-all ${
+                mode === "air-writing"
+                  ? "bg-[#4A3AFF] text-white shadow-lg"
+                  : "text-gray-600 hover:text-gray-900"
+              }`}
+            >
+              <PenTool className="w-5 h-5 inline mr-2" />
+              ຂຽນໃນອາກາດ
             </button>
           </div>
         </div>
 
         {/* Main Content */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        {mode === "air-writing" ? (
+          /* Air Writing Mode - Full Width */
+          <AirWriting />
+        ) : (
+          /* Face Recognition Mode - Grid Layout */
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
           {/* Left: Camera/Upload Area */}
           <div className="bg-white rounded-2xl p-6 shadow-lg border border-gray-200">
             {mode === "camera" ? (
@@ -825,9 +847,23 @@ export default function FaceAttendancePage() {
                   // Try multiple variations of the name
                   const getImageUrl = (name: string) => {
                     if (name === "Unknown") return null;
-                    const nameLower = name.toLowerCase();
-                    // Try: name2.png, name.png
-                    return `/api/image/${encodeURIComponent(nameLower + '.png')}`;
+                    
+                    // Trim whitespace and normalize
+                    const trimmedName = name.trim();
+                    const nameLower = trimmedName.toLowerCase();
+                    
+                    // Special cases for specific names - use exact filename
+                    if (nameLower === "alexsavanh" || nameLower.includes("alexsavanh")) {
+                      return `/images/Alexsavanh.png`;
+                    }
+                    if (nameLower === "phonesai" || nameLower.includes("phonesai")) {
+                      return `/images/Phonesai.png`;
+                    }
+                    
+                    // For other names, try variations:
+                    // 1. Exact case: /images/Name.png
+                    // 2. Lowercase: /images/name.png
+                    return `/images/${trimmedName}.png`;
                   };
                   
                   const imageUrl = getImageUrl(result.name);
@@ -838,7 +874,7 @@ export default function FaceAttendancePage() {
                       className={`p-4 rounded-lg border-2 ${
                         result.name !== "Unknown"
                           ? "bg-green-50 border-green-300 text-green-900"
-                          : "bg-yellow-50 border-yellow-300 text-yellow-900"
+                          : "bg-red-50 border-red-300 text-red-900"
                       }`}
                     >
                       <div className="flex items-center justify-between">
@@ -848,12 +884,26 @@ export default function FaceAttendancePage() {
                               {imageUrl ? (
                                 <div className="relative flex-shrink-0">
                                   <img
+                                    key={`${result.name}-${index}`}
                                     src={imageUrl}
                                     alt={result.name}
                                     className="w-16 h-16 rounded-full object-cover border-2 border-green-500"
                                     onError={(e) => {
-                                      // Hide image if not found
-                                      e.currentTarget.style.display = 'none';
+                                      const failedSrc = e.currentTarget.src;
+                                      console.error('Failed to load image:', failedSrc, 'for name:', result.name);
+                                      // Try fallback variations
+                                      const nameLower = result.name.toLowerCase().trim();
+                                      if (nameLower === "alexsavanh" || nameLower.includes("alexsavanh")) {
+                                        e.currentTarget.src = '/images/Alexsavanh.png';
+                                      } else if (nameLower === "phonesai" || nameLower.includes("phonesai")) {
+                                        e.currentTarget.src = '/images/Phonesai.png';
+                                      } else {
+                                        // Try API route as fallback
+                                        e.currentTarget.src = `/api/image/${encodeURIComponent(result.name.toLowerCase().trim() + '.png')}`;
+                                      }
+                                    }}
+                                    onLoad={() => {
+                                      console.log('Image loaded successfully:', result.name);
                                     }}
                                   />
                                   <CheckCircle className="w-5 h-5 text-green-600 absolute -bottom-1 -right-1 bg-white rounded-full border-2 border-white" />
@@ -863,7 +913,7 @@ export default function FaceAttendancePage() {
                               )}
                             </>
                           ) : (
-                            <AlertCircle className="w-6 h-6 text-yellow-600 flex-shrink-0" />
+                            <AlertCircle className="w-6 h-6 text-red-600 flex-shrink-0" />
                           )}
                           <div className="flex-1 min-w-0">
                             <p className="font-bold text-lg truncate">{result.name}</p>
@@ -887,10 +937,11 @@ export default function FaceAttendancePage() {
             )}
           </div>
         </div>
+        )}
 
         {/* Footer Info */}
         <div className="mt-6 text-center text-gray-500 text-sm">
-          <p>ລະບົບການຈໍາຮູ້ໜ້າໂດຍໃຊ້ໂມເດລ alex.pkl ແລະ FastAPI Backend</p>
+          <p>ລະບົບກວດຈັບໃບໜ້າໂດຍໃຊ້ໂມເດລ alex4CS3.pkl ແລະ FastAPI Backend</p>
         </div>
       </div>
     </div>
