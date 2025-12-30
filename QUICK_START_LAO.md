@@ -9,6 +9,7 @@
 ### 2. ຕິດຕັ້ງ Python Packages
 ```bash
 python -m venv .venv
+# py -3.12 -m venv .venv ແນະນຳ
 .venv\Scripts\activate  # Windows
 pip install -r requirements.txt
 ```
